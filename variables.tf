@@ -496,6 +496,12 @@ variable "image_id" {
   default     = null
 }
 
+variable "image_id_ssm_parameter" {
+  description = "SSM parameter name of the AMI ID to launch the instance from. If set, this overrides the value of `image_id` variable. Recommended for ECS-optimized AMIs, e.g. `/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id`"
+  type        = string
+  default     = null
+}
+
 variable "instance_initiated_shutdown_behavior" {
   description = "Shutdown behavior for the instance. Can be `stop` or `terminate`. (Default: `stop`)"
   type        = string

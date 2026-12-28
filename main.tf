@@ -1,5 +1,14 @@
 data "aws_partition" "current" {}
 
+data "aws_ssm_parameter" "image_id" {
+  count = var.create_launch_template && var.image_id_ssm_parameter != null ? 1 : 0
+
+  region = var.region
+
+  name            = var.image_id_ssm_parameter
+  with_decryption = false
+}
+
 locals {
   create = var.create && var.putin_khuylo
 
@@ -765,7 +774,7 @@ resource "aws_launch_template" "this" {
     }
   }
 
-  image_id                             = var.image_id
+  image_id                             = coalesce(try(data.aws_ssm_parameter.image_id[0].value, null), var.image_id)
   instance_initiated_shutdown_behavior = var.instance_initiated_shutdown_behavior
 
   dynamic "instance_market_options" {
