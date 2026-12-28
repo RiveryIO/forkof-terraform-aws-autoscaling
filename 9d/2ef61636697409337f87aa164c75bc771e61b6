@@ -1,0 +1,22 @@
+variables.tf
+  s_660ffa3eb30528::t_5e761a226898ae 499-504
+main.tf
+  s_660ffa3eb30528::t_eed983e2c0bb25 3-11
+  s_660ffa3eb30528::t_02080f5797e32e 777
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "9d2ef61636697409337f87aa164c75bc771e61b6",
+  "prompts": {},
+  "sessions": {
+    "s_660ffa3eb30528": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37088484-c958-4285-b654-a7796f1a7abd",
+        "model": "zai-org/GLM-5.3-Flash"
+      },
+      "human_author": "Alon Almog <alon.almog@boomi.com>"
+    }
+  }
+}
